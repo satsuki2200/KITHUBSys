@@ -101,7 +101,8 @@ class TechTrainInvite(commands.Cog):
             self, ctx: discord.commands.context.ApplicationContext,
             user: discord.Option(discord.User, "TechTrainに招待するユーザー", required=True),
             invite_url: discord.Option(str, "TechTrainの招待リンク", required=True),
-            email: discord.Option(str, "TechTrainの招待リンクを送信するメールアドレス", required=True)
+            email: discord.Option(str, "TechTrainの招待リンクを送信するメールアドレス", required=True),
+            expiration_date: discord.Option(str, "招待リンクの有効期限", required=False)
     ):
         # バリデーション
         if not re.match(r"[^@]+@[^@]+\.[^@]+", email):
@@ -129,6 +130,8 @@ class TechTrainInvite(commands.Cog):
             color=discord.Color.green()
         )
         embed.add_field(name="招待URL", value=invite_url, inline=False)
+        if expiration_date is not None:
+            embed.add_field(name="有効期限", value=expiration_date, inline=False)
         embed.add_field(name="メールアドレス", value=email, inline=False)
         embed.add_field(name="フロー", value="\n".join([
             "**1. 上記の招待URLからTechTrainに登録**",
@@ -156,6 +159,8 @@ class TechTrainInvite(commands.Cog):
             color=discord.Color.green()
         )
         notification_embed.add_field(name="招待URL", value=invite_url, inline=False)
+        if expiration_date is not None:
+            notification_embed.add_field(name="有効期限", value=expiration_date, inline=False)
         notification_embed.add_field(name="メールアドレス", value=email, inline=False)
         notification_embed.add_field(name="送信者", value=ctx.author.mention, inline=False)
 
@@ -182,6 +187,7 @@ class TechTrainInvite(commands.Cog):
                             value=f"ユーザー: <@{invite.user_id}>\n"
                                   f"メールアドレス: {invite.email}\n"
                                   f"招待URL: {invite.invite_url}\n"
+                                  f"有効期限: {invite.expiration_date}\n"
                                   f"送信者: <@{invite.sender_id}>\n"
                                   f"完了: {invite.is_completed}\n",
                             inline=False
